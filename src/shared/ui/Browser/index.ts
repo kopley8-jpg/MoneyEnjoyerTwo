@@ -1,2 +1,2 @@
 export { Browser } from './Browser';
-export * from './types';
+export * from './model/types';

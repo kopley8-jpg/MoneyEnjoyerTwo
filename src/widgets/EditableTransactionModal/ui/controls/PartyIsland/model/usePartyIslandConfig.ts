@@ -24,7 +24,7 @@ export const usePartyIslandConfig = (props: PartyIslandProps) => {
   }
 
   const resFolder = party.type === 'folder' ? party.item : party.item.folder;
-  const folderName = resFolder.id === ROOT_ID ? 'Не указан' : resFolder.name;
+  const folderName = resFolder === 'root' ? null : resFolder.name;
 
   switch (party.type) {
     case 'folder':

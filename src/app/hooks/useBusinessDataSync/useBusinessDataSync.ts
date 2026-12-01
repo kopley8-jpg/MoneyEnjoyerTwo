@@ -29,6 +29,7 @@ export const useBusinessDataSync = () => {
         setStatus({ status: 'ready' });
       },
       error => {
+        console.error('[useBusinessDataSync] subscribeDbError', error);
         setStatus({
           status: 'error',
           error: { type: 'subscribeDbError', error },

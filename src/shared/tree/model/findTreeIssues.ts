@@ -1,10 +1,10 @@
 import { DataValidationIssue } from '@/shared/data-validation/types';
 
-export const findFolderTreeIssues = (
+export const findTreeIssues = (
   folders: Record<string, { parentId: string }>,
+  rootId: string,
 ): DataValidationIssue[] => {
   let issues: DataValidationIssue[] = [];
-
   const checked = new Map<string, 'ok' | 'bad'>();
 
   for (const start of Object.entries(folders)) {
@@ -21,7 +21,7 @@ export const findFolderTreeIssues = (
     while (!verdict) {
       const next = folders[parentId];
 
-      if (parentId === 'root' || checked.get(parentId) === 'ok') {
+      if (parentId === rootId || checked.get(parentId) === 'ok') {
         verdict = 'ok';
       } else if (checked.get(parentId) === 'bad') {
         // issues.push({
@@ -48,7 +48,7 @@ export const findFolderTreeIssues = (
           path: ['folders', id, 'parentId'],
           message: `Folder ${id} has no parent. ${path.join(
             ' -> ',
-          )} -> not found`,
+          )} -> not found. Folder ${parentId} doesn't exists`,
         });
         verdict = 'bad';
       } else {

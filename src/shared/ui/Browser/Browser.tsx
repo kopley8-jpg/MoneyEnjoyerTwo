@@ -1,79 +1,142 @@
 import { IconButton, useTheme } from 'react-native-paper';
-import { BrowserProps } from './types';
+import { BrowserProps } from './model/types';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import {
+  ScrollView,
+  StyleSheet,
+  Text,
+  useWindowDimensions,
+  View,
+} from 'react-native';
+import { BreadCrumb } from './ui/BreadCrumb/BreadCrumb';
+import { BrowserItem } from './ui/BrowserItem/BrowserItem';
+import React from 'react';
+import { useBrowser } from './model/useBrowser';
 
-export const Browser = <Item extends any>({
-  data,
-  rootId,
-}: BrowserProps<Item>) => {
-  const [currentId, setCurrentId] = useState(rootId);
+export const Browser = <Item extends any>(props: BrowserProps<Item>) => {
+  const { config } = props;
+  const { rootIcon, rootName } = config.breadCrumb;
   const { styles, theme } = useStyles();
-  const path = buildFoldersPath(data, rootId, currentId);
+  const { path, childs, ctx } = useBrowser(props);
+
+  if (path === 'error') return <Text>Ошибка</Text>;
 
   return (
     <View style={styles.container}>
       <View style={styles.header}>
         <IconButton
+          style={styles.iconButton}
           icon={'close'}
-          size={24}
+          size={28}
           iconColor={theme.colors.onSecondaryContainer}
         />
         <View style={styles.headerRightContainer}>
           <IconButton
-            style={{ margin: 0 }}
+            style={styles.iconButton}
             icon={'magnify'}
-            size={24}
+            size={28}
             iconColor={theme.colors.onSecondaryContainer}
           />
           <IconButton
-            style={{ margin: 0 }}
+            style={styles.iconButton}
             icon={'dots-vertical'}
-            size={24}
+            size={28}
             iconColor={theme.colors.onSecondaryContainer}
           />
         </View>
       </View>
+      <BreadCrumb
+        path={path}
+        rootIcon={rootIcon}
+        rootName={rootName}
+        onFolderClick={id => {
+          ctx.navigateTo(id);
+        }}
+      />
+      <ScrollView
+        style={styles.scrollView}
+        contentContainerStyle={styles.scrollContent}
+      >
+        {childs.map(([key, value], index) => {
+          const renderItemConfig = config.renderItemConfig?.(
+            {
+              local: {
+                id: key,
+                parentId: value.parentId,
+                name: value.name,
+              },
+              item: value.item,
+            },
+            ctx,
+          );
+          const { customItem, itemConfig } = renderItemConfig ?? {};
+          const { title, leftIcon, onPress, onRight } = itemConfig ?? {};
+          return (
+            <React.Fragment key={index}>
+              {customItem ? (
+                customItem
+              ) : (
+                <BrowserItem
+                  leftIcon={leftIcon}
+                  title={title ? title : value.name}
+                  isLast={index === childs.length - 1}
+                  onRight={onRight}
+                  onPress={() => {
+                    onPress?.(ctx);
+                    console.log(key, value);
+                  }}
+                />
+              )}
+            </React.Fragment>
+          );
+        })}
+      </ScrollView>
     </View>
   );
-};
-
-const buildFoldersPath = (
-  data: Record<string, { parentId: string; name: string }>,
-  rootId: string,
-  id: string,
-): { id: string; name: string }[] => {
-  const { parentId, name } = data[id]!;
-  if (parentId === rootId) return [{ id, name }];
-  return [...buildFoldersPath(data, rootId, parentId), { id, name }];
 };
 
 const useStyles = () => {
   const theme = useTheme();
   const { colors, fonts } = theme;
-
+  const { height } = useWindowDimensions();
   return {
     styles: StyleSheet.create({
       container: {
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'stretch',
-        minWidth: 225,
-        minHeight: 230,
-        paddingTop: 6,
-        paddingBottom: 12,
-        gap: 6,
+        width: 250,
+        maxHeight: (height / 100) * 60,
+        paddingTop: 12,
+        paddingHorizontal: 8,
+        paddingBottom: 17,
+        gap: 12,
         borderRadius: 15,
         backgroundColor: colors.onSecondary,
+        flexShrink: 1,
+        flexGrow: 0,
       },
       header: {
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
-        paddingHorizontal: 7,
       },
       headerRightContainer: {
         flexDirection: 'row',
+        gap: 12,
+      },
+      scrollView: {
+        flexGrow: 0,
+        flexShrink: 1,
+      },
+
+      scrollContent: {
+        flexGrow: 0,
+      },
+      iconButton: {
+        margin: 0,
+        width: 'auto',
+        height: 'auto',
       },
     }),
     theme,

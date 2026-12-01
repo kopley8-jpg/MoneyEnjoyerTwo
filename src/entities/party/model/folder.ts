@@ -1,4 +1,4 @@
-import { findFolderTreeIssues } from '@/shared/tree/model/findFolderTreeIssues';
+import { findTreeIssues } from '@/shared/tree/model/findTreeIssues';
 import { ROOT_ID, TreeNodesDBSchema } from '@/shared/tree/model/types';
 import z from 'zod';
 
@@ -25,7 +25,7 @@ export const PartiesDBSchema = z.preprocess(
       const hasFolder = (id: string) => id === ROOT_ID || id in data.folders;
       const hasChain = (id: string) => id in data.chains;
 
-      findFolderTreeIssues(data.folders).map(issue =>
+      findTreeIssues(data.folders, ROOT_ID).map(issue =>
         ctx.addIssue({ ...issue, code: 'custom' }),
       );
 
