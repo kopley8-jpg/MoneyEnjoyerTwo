@@ -46,7 +46,6 @@ const useStyles = (isLast: boolean) => {
         alignItems: 'center',
         gap: 8,
         paddingVertical: 8,
-        paddingRight: 8,
         borderBottomWidth: 1,
         borderBottomColor: colors.onSecondaryContainer,
       },

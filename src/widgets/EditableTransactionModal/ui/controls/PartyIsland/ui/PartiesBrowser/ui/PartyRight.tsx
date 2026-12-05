@@ -15,7 +15,7 @@ export const PartyRight = ({
         icon="check"
         onPress={() => onPress('check')}
         size={20}
-        style={{ margin: 0 }}
+        style={{ margin: 0, width: 29, height: 29 }}
       />
     </View>
   );
@@ -42,7 +42,7 @@ const PartyMenu = ({
           icon="dots-vertical"
           onPress={() => setVisible(true)}
           size={20}
-          style={{ margin: 0 }}
+          style={{ margin: 0, width: 29, height: 29 }}
         />
       }
     >
