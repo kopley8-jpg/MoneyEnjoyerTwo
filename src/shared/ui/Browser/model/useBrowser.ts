@@ -1,8 +1,7 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { BrowserContext, BrowserProps } from './types';
 import { buildTreePath } from '@/shared/tree';
 import { transformCollection } from '@/shared/lib/recordTransform';
-import { BackHandler } from 'react-native';
 
 export const useBrowser = <Item>(props: BrowserProps<Item>): Returns<Item> => {
   const { rootId, data, currentId: currentIdprop } = props;
@@ -37,6 +36,7 @@ export const useBrowser = <Item>(props: BrowserProps<Item>): Returns<Item> => {
       },
       select: setSelectedId,
       selectedId,
+      currentId,
     },
   };
 };

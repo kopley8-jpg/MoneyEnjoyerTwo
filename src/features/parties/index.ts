@@ -1,0 +1,1 @@
+export { partiesFeatures } from './partiesFeatures';

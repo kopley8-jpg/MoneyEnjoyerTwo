@@ -1,2 +1,11 @@
 export { usePartiesStore } from './model/usePartiesStore';
 export * from './model/folder';
+export { resolvePartyRef } from './model/resolvePartyRef';
+export { toBrowserItems } from './model/browser/toBrowserItems';
+export type { PartyBrowserItem } from './model/browser/types';
+export type { PartyUnion } from './model/folder';
+export { getChilds } from './model/browser/getChilds';
+export { getDescendants } from './model/browser/getDescendants';
+export { getPartyDbRef, getPartyCollectionRef } from './model/getPartyDbRef';
+export { getParentRef, toParentFields } from './model/getParentRef';
+export * from './model/constants';

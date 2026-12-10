@@ -10,18 +10,19 @@ import { Icon, IconButton, useTheme } from 'react-native-paper';
 
 export const BreadCrumb = ({
   path,
-  rootIcon,
-  rootName,
+  rootIcon: rootIconP,
+  rootName: rootNameP,
   onFolderClick,
 }: {
   path: { id: string; name: string }[];
-  rootIcon: string;
-  rootName: string;
+  rootIcon?: string;
+  rootName?: string;
   onFolderClick: (id: string) => void;
 }) => {
   const islenghtNull = path.length === 1;
   const { styles, theme } = useStyles(islenghtNull);
-
+  const rootIcon = rootIconP ?? 'home';
+  const rootName = rootNameP ?? 'Корень';
   return (
     <View style={styles.container}>
       <IconButton

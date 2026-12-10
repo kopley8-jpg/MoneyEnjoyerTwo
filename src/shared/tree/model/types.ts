@@ -1,6 +1,6 @@
 import z from 'zod';
 
-export const ROOT_ID = 'root';
+export const ROOT_ID = 'root' as const;
 
 export type TreeNode = {
   id: string;

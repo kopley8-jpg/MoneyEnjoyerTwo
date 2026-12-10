@@ -1,7 +1,6 @@
 import { usePartiesStore } from '@/entities/party/model/usePartiesStore';
 import { PartyIslandProps } from './types';
 import { resolvePartyRef } from './resolvePartyRef';
-import { ROOT_ID } from '@/shared/tree/model/types';
 
 export const usePartyIslandConfig = (props: PartyIslandProps) => {
   const { value, transactionType } = props;

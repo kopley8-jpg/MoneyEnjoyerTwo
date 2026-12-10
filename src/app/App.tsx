@@ -10,6 +10,7 @@ import { setPersistenceEnabled } from '@react-native-firebase/database';
 import { database } from '@/shared/api/database';
 import { initRTDBConnectionListener } from './providers/initRTDBConnectionListener';
 import { CriticalErrorScreen } from '@/screens/CriticalError/CriticalErrorScreen';
+import { TextInputModalHost } from '@/shared/ui/TextInputModal';
 
 GoogleOneTapSignIn.configure({ webClientId: 'autoDetect' });
 const theme = MD3DarkTheme;
@@ -34,6 +35,7 @@ const App = () => {
         ) : (
           <RootStackNavigator />
         )}
+        <TextInputModalHost />
       </PaperProvider>
     </SafeAreaProvider>
   );

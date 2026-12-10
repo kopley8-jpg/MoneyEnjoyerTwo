@@ -1,14 +1,9 @@
-import { Chain, Party } from '@/entities/party';
-import { Folder } from '@/shared/tree';
-
-export type PartyBrowserItem =
-  | (Folder & { type: 'folder' })
-  | (Chain & { type: 'chain' })
-  | (Party & { type: 'party' });
+import { PARTIES_FOLDER_ACTION_TYPES } from './constants';
 
 export type PartiesBrowserProps = {
   visible: boolean;
   onDismiss: () => void;
   onPick: (id: string) => void;
 };
-export type PartyActions = 'check' | 'rename' | 'move' | 'delete';
+export type PartiesFolderActionType =
+  (typeof PARTIES_FOLDER_ACTION_TYPES)[number];

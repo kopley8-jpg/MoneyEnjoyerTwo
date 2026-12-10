@@ -1,6 +1,5 @@
 import { IconButton, useTheme } from 'react-native-paper';
 import { BrowserProps } from './model/types';
-import { useState } from 'react';
 import {
   ScrollView,
   StyleSheet,
@@ -12,12 +11,17 @@ import { BreadCrumb } from './ui/BreadCrumb/BreadCrumb';
 import { BrowserItem } from './ui/BrowserItem/BrowserItem';
 import React from 'react';
 import { useBrowser } from './model/useBrowser';
+import { FolderActions } from './ui/FolderActions/FolderActions';
 
 export const Browser = <Item extends any>(props: BrowserProps<Item>) => {
-  const { config } = props;
-  const { rootIcon, rootName } = config.breadCrumb;
   const { styles, theme } = useStyles();
+
   const { path, childs, ctx } = useBrowser(props);
+
+  const { rootId } = props;
+  const config = props.config(ctx);
+  const { rootIcon, rootName } = config.breadCrumb ?? {};
+  const { folderActionsBar } = config;
 
   if (path === 'error') return <Text>Ошибка</Text>;
 
@@ -53,22 +57,25 @@ export const Browser = <Item extends any>(props: BrowserProps<Item>) => {
           ctx.navigateTo(id);
         }}
       />
+      {folderActionsBar ? (
+        folderActionsBar.hide ? null : (
+          <FolderActions
+            {...folderActionsBar}
+            isRoot={ctx.currentId === rootId}
+          />
+        )
+      ) : null}
       <ScrollView
         style={styles.scrollView}
         contentContainerStyle={styles.scrollContent}
       >
         {childs.map(([key, value], index) => {
-          const renderItemConfig = config.renderItemConfig?.(
-            {
-              local: {
-                id: key,
-                parentId: value.parentId,
-                name: value.name,
-              },
-              item: value.item,
-            },
-            ctx,
-          );
+          const renderItemConfig = config.renderItemConfig?.({
+            id: key,
+            parentId: value.parentId,
+            name: value.name,
+            item: value.item,
+          });
           const { customItem, itemConfig } = renderItemConfig ?? {};
           const { title, leftIcon, onPress, onRight } = itemConfig ?? {};
           return (
@@ -79,11 +86,9 @@ export const Browser = <Item extends any>(props: BrowserProps<Item>) => {
                 <BrowserItem
                   leftIcon={leftIcon}
                   title={title ? title : value.name}
-                  isLast={index === childs.length - 1}
                   onRight={onRight}
                   onPress={() => {
-                    onPress?.(ctx);
-                    console.log(key, value);
+                    onPress?.();
                   }}
                 />
               )}
@@ -97,7 +102,7 @@ export const Browser = <Item extends any>(props: BrowserProps<Item>) => {
 
 const useStyles = () => {
   const theme = useTheme();
-  const { colors, fonts } = theme;
+  const { colors } = theme;
   const { height } = useWindowDimensions();
   return {
     styles: StyleSheet.create({

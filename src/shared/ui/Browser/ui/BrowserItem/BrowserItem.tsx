@@ -1,15 +1,16 @@
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Icon, Text, useTheme } from 'react-native-paper';
+import { ActionItemType } from '../../model/types';
+import { ActionItem } from '../ActionItem/ActionItem';
 
 export const BrowserItem = (props: {
   leftIcon?: string;
   title: string;
-  isLast: boolean;
-  onRight?: () => React.ReactNode | React.ReactNode;
+  onRight?: ActionItemType[];
   onPress?: () => void;
 }) => {
-  const { leftIcon, title, isLast, onRight, onPress } = props;
-  const { styles, theme } = useStyles(isLast);
+  const { leftIcon, title, onRight, onPress } = props;
+  const { styles, theme } = useStyles();
 
   return (
     <TouchableOpacity style={styles.container} onPress={onPress}>
@@ -22,13 +23,14 @@ export const BrowserItem = (props: {
         <Text style={styles.text} numberOfLines={2} ellipsizeMode={'tail'}>
           {title}
         </Text>
-        {onRight?.()}
+        {onRight &&
+          onRight.map((item, index) => <ActionItem key={index} {...item} />)}
       </View>
     </TouchableOpacity>
   );
 };
 
-const useStyles = (isLast: boolean) => {
+const useStyles = () => {
   const theme = useTheme();
   const { colors, fonts } = theme;
   return {

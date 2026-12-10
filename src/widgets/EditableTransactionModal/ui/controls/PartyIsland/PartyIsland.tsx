@@ -1,5 +1,5 @@
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
-import { ActivityIndicator, Icon, Text, useTheme } from 'react-native-paper';
+import { Icon, Text, useTheme } from 'react-native-paper';
 import { PartyIslandProps } from './model/types';
 import { usePartyIslandConfig } from './model/usePartyIslandConfig';
 import { useState } from 'react';

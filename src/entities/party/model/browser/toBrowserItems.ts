@@ -1,11 +1,7 @@
-import { PartiesData } from '@/entities/party';
 import { mapRecord, withType } from '@/shared/lib/recordTransform';
+import { PartiesData } from '../folder';
 
-export const toBrowserItems = <P, C, F>({
-  parties,
-  chains,
-  folders,
-}: PartiesData) => {
+export const toBrowserItems = ({ parties, chains, folders }: PartiesData) => {
   return {
     ...mapRecord(withType(parties, 'party'), ([key, value]) => [
       `party:` + key,
