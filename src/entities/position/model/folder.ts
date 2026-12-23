@@ -1,7 +1,6 @@
 import { mapRecord, withType } from '@/shared/lib/recordTransform';
 import { measurements } from '@/shared/measurements/measurements';
-import { findTreeIssues } from '@/shared/tree/model/findTreeIssues';
-import { TreeNodesDBSchema } from '@/shared/tree/model/types';
+import { findTreeIssues, ROOT_ID, TreeNodesDBSchema } from '@/shared/tree';
 import z from 'zod';
 
 const ItemMeasurement = z.object({
@@ -67,7 +66,7 @@ export const PositionsDbSchema = z
         });
       }
     });
-    findTreeIssues(data.folders).forEach(issue =>
+    findTreeIssues(data.folders, ROOT_ID).forEach(issue =>
       ctx.addIssue({ code: 'custom', ...issue }),
     );
   });

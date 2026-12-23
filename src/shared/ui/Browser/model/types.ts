@@ -1,17 +1,20 @@
 import React from 'react';
+import { ViewStyle } from 'react-native';
 
 export type BrowserFolders<Item> = Record<string, BrowserItem<Item>>;
-export type BrowserProps<Item> = {
-  data: BrowserFolders<Item>;
-  rootId: string;
-  currentId?: string;
-  config: BrowserConfig<Item>;
+
+export type BrowserStyles = {
+  container?: ViewStyle;
 };
 
-export type BrowserConfig<Item> = (ctx: BrowserContext) => {
+export type BrowserConfig<Item> = {
+  header?: {
+    leftRender: { type: 'text'; text: string } | { type: 'exit-button' };
+  };
   breadCrumb?: {
     rootIcon?: string;
     rootName?: string;
+    onFolderClick?: (id: string) => void;
   };
   folderActionsBar?: FolderActionsBarConfig;
   renderItemConfig?: RenderItemConfig<Item>;
@@ -34,15 +37,11 @@ export type BrowserItem<Item> = {
 export type BrowserItemConfig = {
   leftIcon?: string;
   title?: string;
+  styles?: ViewStyle;
+  disabled?: boolean;
+  primary?: boolean;
   onRight?: ActionItemType[];
   onPress?: () => void;
-};
-
-export type BrowserContext = {
-  navigateTo: (id: string) => void;
-  select: (id: string | null) => void;
-  selectedId: string | null;
-  currentId: string;
 };
 
 export type FolderActionsBarConfig = {

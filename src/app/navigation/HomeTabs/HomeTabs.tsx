@@ -1,12 +1,12 @@
-import { MainScreen } from '@/screens/Main/MainScreen';
+import { MainScreen } from '@/screens/Main';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Icon } from 'react-native-paper';
 import { CustomButtomTabBar } from './CustomTabBar/CustomTabBar';
-import { HistoryScreen } from '@/screens/History/HistoryScreen';
-import { SessionPopUpMenu } from '@/widgets/SessionPopUpMenu/ui/SessionPopUpMenu';
+import { HistoryScreen } from '@/screens/History';
+import { SessionPopUpMenu } from '@/widgets/SessionPopUpMenu';
 import { useBusinessDataSync } from '@/app/hooks/useBusinessDataSync/useBusinessDataSync';
-import { LoadingScreen } from '@/screens/Loading/LoadingScreen';
-import { CriticalErrorScreen } from '@/screens/CriticalError/CriticalErrorScreen';
+import { LoadingScreen } from '@/screens/Loading';
+import { CriticalErrorScreen } from '@/screens/CriticalError';
 import { useScreenOptions } from './useScreenOptions';
 import { CreateTransactionButton } from '@/app/modals/CreateTransaction';
 

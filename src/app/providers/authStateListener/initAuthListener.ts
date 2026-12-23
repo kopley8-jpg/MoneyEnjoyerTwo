@@ -1,16 +1,10 @@
 import { getAuth, onAuthStateChanged, User } from '@react-native-firebase/auth';
 import { database } from '@/shared/api/database';
-import {
-  DataSnapshot,
-  get,
-  onValue,
-  ref,
-} from '@react-native-firebase/database';
-import { createNewUser } from '@/features/auth/create-new-user/createNewUser';
-import { sessionStore } from '@/entities/session/model/sessionStore';
-import { AuthInitError, AuthInitErrorCode } from './authInitErrors';
+import { DataSnapshot, onValue, ref } from '@react-native-firebase/database';
+import { createNewUser } from '@/features/auth';
+import { sessionStore, type AuthInitErrorCode } from '@/entities/session';
+import { AuthInitError } from './authInitErrors';
 import { useEffect } from 'react';
-import { once } from '@react-native-firebase/app/dist/module/common';
 
 export const initAuthListener = () => {
   useEffect(() => {

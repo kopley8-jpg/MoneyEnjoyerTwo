@@ -12,7 +12,7 @@ import {
   assertParentExists,
   validateName,
 } from './validation';
-import { useTextInputModal } from '@/shared/ui/TextInputModal';
+import { openTextInputModal } from '@/shared/ui/TextInputModal';
 
 export const createParty = async (party: PartyUnion) => {
   const uid = requireUid();
@@ -32,8 +32,7 @@ export const createPartyWithModal = ({
 }:
   | { type: 'folder' | 'chain'; parent: string }
   | { type: 'party'; parent: { type: 'folder' | 'chain'; id: string } }) => {
-  const open = useTextInputModal.getState().open;
-  open({
+  openTextInputModal({
     title: 'Введите название',
     value: '',
     onConfirm: value => {

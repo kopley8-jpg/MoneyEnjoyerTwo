@@ -1,9 +1,9 @@
-import { sessionStore } from '@/entities/session/model/sessionStore';
+import { sessionStore } from '@/entities/session';
 import { subscribeDb } from '@/shared/api/subscribeDb';
 import { useEffect, useState } from 'react';
 import { BusinessData, businessDataSchema } from './types';
 import { usePartiesStore } from '@/entities/party';
-import { usePositionsStore } from '@/entities/position/model/usePositionsStore';
+import { usePositionsStore } from '@/entities/position';
 import { CriticalErrors } from '@/shared/error/types';
 
 export const useBusinessDataSync = () => {

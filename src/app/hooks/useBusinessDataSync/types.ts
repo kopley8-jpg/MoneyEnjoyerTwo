@@ -1,10 +1,11 @@
-import { PartiesDBSchema } from '@/entities/party/model/folder';
-import { PositionsDbSchema } from '@/entities/position/model/folder';
-import { TransactionsDbSchema, Transaction } from '@/entities/transaction';
+import { PartiesDBSchema } from '@/entities/party';
+import { PositionsDbSchema } from '@/entities/position';
 import {
-  TransactionPartyRef,
-  TransactionPosition,
-} from '@/entities/transaction/model/types';
+  TransactionsDbSchema,
+  type Transaction,
+  type TransactionPartyRef,
+  type TransactionPosition,
+} from '@/entities/transaction';
 import { DataValidationIssue } from '@/shared/data-validation/types';
 import z from 'zod';
 

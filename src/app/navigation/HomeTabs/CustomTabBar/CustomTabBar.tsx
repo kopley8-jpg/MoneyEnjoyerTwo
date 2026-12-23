@@ -42,7 +42,10 @@ const Tab = ({
   const theme = useTheme();
 
   const { navigation, state, descriptors } = tabBarProps;
-  const { options } = descriptors[route.key];
+  const descriptor = descriptors[route.key];
+  if (!descriptor) return null;
+
+  const { options } = descriptor;
 
   const label =
     options.tabBarLabel !== undefined

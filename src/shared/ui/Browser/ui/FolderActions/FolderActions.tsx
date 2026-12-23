@@ -5,16 +5,15 @@ import { ActionItem } from '../ActionItem/ActionItem';
 type FolderActionsProps = {
   left: ActionItemType[];
   right: ActionItemType[];
-  isRoot: boolean;
 };
 
-export const FolderActions = ({ left, right, isRoot }: FolderActionsProps) => {
+export const FolderActions = ({ left, right }: FolderActionsProps) => {
   const { styles } = useStyles();
   return (
     <View style={styles.container}>
       <View style={styles.leftButtonsContainer}>
         {left.map((item, index) => (
-          <ActionItem key={index} {...item} disabled={isRoot} />
+          <ActionItem key={index} {...item} />
         ))}
       </View>
       <View style={styles.rightContainer}>

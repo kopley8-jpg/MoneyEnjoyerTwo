@@ -1,5 +1,4 @@
-import { findTreeIssues } from '@/shared/tree/model/findTreeIssues';
-import { Folder, ROOT_ID, TreeNodesDBSchema } from '@/shared/tree/model/types';
+import { findTreeIssues, Folder, ROOT_ID, TreeNodesDBSchema } from '@/shared/tree';
 import z from 'zod';
 
 const PartySchema = z.object({
@@ -60,6 +59,7 @@ export type PartiesData = PartiesDb;
 export type Party = z.infer<typeof PartySchema> & { id: string };
 
 export type Chain = z.infer<typeof ChainSchema> & { id: string };
+
 export type PartyRef =
   | { type: 'folder'; id: string }
   | { type: 'chain'; id: string }

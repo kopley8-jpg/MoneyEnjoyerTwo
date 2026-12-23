@@ -1,4 +1,4 @@
-import { sessionStore } from '@/entities/session/model/sessionStore';
+import { sessionStore } from '@/entities/session';
 import { database } from '@/shared/api/database';
 import { onValue, ref } from '@react-native-firebase/database';
 import { useEffect } from 'react';

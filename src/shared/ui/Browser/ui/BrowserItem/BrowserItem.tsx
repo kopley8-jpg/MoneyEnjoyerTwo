@@ -1,23 +1,36 @@
-import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View, ViewStyle } from 'react-native';
 import { Icon, Text, useTheme } from 'react-native-paper';
-import { ActionItemType } from '../../model/types';
+import { ActionItemType, BrowserItemConfig } from '../../model/types';
 import { ActionItem } from '../ActionItem/ActionItem';
 
-export const BrowserItem = (props: {
-  leftIcon?: string;
-  title: string;
-  onRight?: ActionItemType[];
-  onPress?: () => void;
-}) => {
-  const { leftIcon, title, onRight, onPress } = props;
-  const { styles, theme } = useStyles();
+export const BrowserItem = (props: BrowserItemConfig) => {
+  const {
+    leftIcon,
+    title,
+    onRight,
+    styles: stylesProp,
+    primary,
+    onPress,
+    disabled,
+  } = props;
+  const { styles, theme } = useStyles(primary);
 
   return (
-    <TouchableOpacity style={styles.container} onPress={onPress}>
+    <TouchableOpacity
+      style={{
+        ...styles.container,
+        ...{ opacity: disabled ? (primary ? 1 : 0.5) : 1 },
+        ...stylesProp,
+      }}
+      disabled={props.disabled}
+      onPress={onPress}
+    >
       <Icon
-        source={leftIcon ?? 'folder'}
+        source={leftIcon ?? 'unknown'}
         size={24}
-        color={theme.colors.onSecondaryContainer}
+        color={
+          primary ? theme.colors.primary : theme.colors.onSecondaryContainer
+        }
       />
       <View style={styles.contentContainer}>
         <Text style={styles.text} numberOfLines={2} ellipsizeMode={'tail'}>
@@ -30,7 +43,7 @@ export const BrowserItem = (props: {
   );
 };
 
-const useStyles = () => {
+const useStyles = (primary?: boolean) => {
   const theme = useTheme();
   const { colors, fonts } = theme;
   return {
@@ -54,7 +67,7 @@ const useStyles = () => {
       text: {
         flex: 1,
         minWidth: 0,
-        color: colors.onSecondaryContainer,
+        color: primary ? colors.primary : colors.onSecondaryContainer,
         ...fonts.titleMedium,
       },
     }),

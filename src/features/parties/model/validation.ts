@@ -1,11 +1,10 @@
 import {
   getChilds,
-  getDescendants,
   PartiesData,
   PartyRef,
   resolvePartyRef,
 } from '@/entities/party';
-import { ROOT_ID, TreeNode } from '@/shared/tree';
+import { getDescendants, ROOT_ID, TreeNode } from '@/shared/tree';
 
 export const validateName = (name: string) => {
   if (name === '') throw new Error('Введите значение');

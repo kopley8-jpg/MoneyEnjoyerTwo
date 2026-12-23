@@ -1,5 +1,4 @@
 import { getPartyDbRef, PartyRef, usePartiesStore } from '@/entities/party';
-import { useTextInputModal } from '@/shared/ui/TextInputModal';
 import { getParentRef, toParentFields } from '@/entities/party';
 import { requireUid } from '@/entities/session';
 import { update } from '@react-native-firebase/database';
@@ -12,6 +11,7 @@ import {
   validateName,
 } from './model/validation';
 import { createPartyWithModal } from './model/createParty';
+import { openTextInputModal } from '@/shared/ui/TextInputModal';
 
 export const partiesFeatures = () => {
   return {
@@ -42,10 +42,9 @@ export const moveParty = async (ref: PartyRef, newParent: PartyRef) => {
 };
 
 const renameWithModal = (partyRef: PartyRef) => {
-  const open = useTextInputModal.getState().open;
   const parties = usePartiesStore.getState().data;
   const party = requireParty(partyRef, parties);
-  open({
+  openTextInputModal({
     title: 'Переименовать',
     value: party.name,
     onConfirm: newName => renameParty(partyRef, newName.trim()),

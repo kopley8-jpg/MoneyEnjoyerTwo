@@ -1,5 +1,5 @@
-import { SignInWithGoogleButton } from '@/features/auth/sign-in-with-google/SignInWithGoogleButton';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { SignInWithGoogleButton } from '@/features/auth';
+import { StyleSheet, View } from 'react-native';
 import { Icon, Text, useTheme } from 'react-native-paper';
 
 export const MainAuthScreen = () => {

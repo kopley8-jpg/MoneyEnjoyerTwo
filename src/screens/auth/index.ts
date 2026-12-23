@@ -1,0 +1,1 @@
+export { MainAuthScreen } from './MainAuthScreen';

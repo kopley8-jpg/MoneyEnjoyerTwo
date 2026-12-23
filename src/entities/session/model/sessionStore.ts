@@ -1,8 +1,4 @@
-import {
-  AuthInitError,
-  AuthInitErrorCode,
-} from '@/app/providers/authStateListener/authInitErrors';
-import { LoadingState } from '@/shared/config';
+import type { AuthInitErrorCode } from './types';
 import { User } from '@react-native-firebase/auth';
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';

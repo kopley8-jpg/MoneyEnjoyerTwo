@@ -17,7 +17,7 @@ export const BreadCrumb = ({
   path: { id: string; name: string }[];
   rootIcon?: string;
   rootName?: string;
-  onFolderClick: (id: string) => void;
+  onFolderClick?: (id: string) => void;
 }) => {
   const islenghtNull = path.length === 1;
   const { styles, theme } = useStyles(islenghtNull);
@@ -30,7 +30,7 @@ export const BreadCrumb = ({
         icon={rootIcon}
         size={24}
         iconColor={theme.colors.onSecondaryContainer}
-        onPress={() => onFolderClick(path[0]!.id)}
+        onPress={() => onFolderClick?.(path[0]!.id)}
       />
       {islenghtNull ? (
         <>
@@ -55,7 +55,7 @@ export const BreadCrumb = ({
                 />
                 <TouchableOpacity
                   style={styles.touchableOpacity}
-                  onPress={() => onFolderClick(item.id)}
+                  onPress={() => onFolderClick?.(item.id)}
                 >
                   <Text
                     style={{
@@ -93,7 +93,7 @@ const useStyles = (isLenghtNull: boolean) => {
         paddingLeft: 4,
       },
       touchableOpacity: {
-        marginVertical: isLenghtNull ? 2 : 5,
+        marginVertical: isLenghtNull ? 5 : 5,
       },
       text: {
         ...(isLenghtNull ? { marginVertical: 2 } : undefined),

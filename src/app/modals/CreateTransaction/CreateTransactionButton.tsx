@@ -1,12 +1,12 @@
-import { EditableTransactionModal } from '@/widgets/EditableTransactionModal';
 import { useState } from 'react';
 import { IconButton, useTheme } from 'react-native-paper';
 import { createEmptyDraft, TransactionDraft } from '@/entities/transaction';
 import { Change } from '@/shared/lib/form/types';
+import { openModal } from '@/shared/ui/ModalHost';
+import { EditableTransactionCard } from '@/widgets/EditableTransactionCard';
 
 export const CreateTransactionButton = () => {
   const theme = useTheme();
-  const [visible, setVisible] = useState(false);
   const [transaction, setTransaction] = useState<TransactionDraft>(
     createEmptyDraft({ type: 'expense', date: Date.now() }),
   );
@@ -17,21 +17,18 @@ export const CreateTransactionButton = () => {
   };
 
   return (
-    <>
-      <IconButton
-        icon={'plus'}
-        size={30}
-        iconColor={theme.colors.onBackground}
-        onPress={() => setVisible(true)}
-      />
-      <EditableTransactionModal
-        visible={visible}
-        onDismiss={() => {
-          setVisible(false);
-        }}
-        value={transaction}
-        onChange={onChange}
-      />
-    </>
+    <IconButton
+      icon={'plus'}
+      size={30}
+      iconColor={theme.colors.onBackground}
+      onPress={() => {
+        openModal(close => ({
+          render: (
+            <EditableTransactionCard value={transaction} onChange={onChange} />
+          ),
+          onDismiss: close,
+        }));
+      }}
+    />
   );
 };

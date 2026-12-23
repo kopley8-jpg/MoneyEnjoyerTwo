@@ -7,7 +7,7 @@ type TransactionsStore = {
   reset: () => void;
 };
 
-export const usePositionsStore = create<TransactionsStore>()(set => ({
+export const useTransactionStore = create<TransactionsStore>()(set => ({
   transactions: {},
   setReady(transactions) {
     set({ transactions });
